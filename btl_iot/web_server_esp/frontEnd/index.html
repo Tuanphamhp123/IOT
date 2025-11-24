@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="en">
+    <head>
+        <meta charset="UTF-8" />
+        <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+        <link rel="stylesheet" href="style.css" />
+        <title>Hệ Thống Tưới Cây Tự Động</title>
+    </head>
+    <body>
+        <div class="container">
+            <h1>Hệ Thống Tưới Cây Tự Động</h1>
+
+            <!-- Dữ liệu cảm biến -->
+            <div class="card">
+                <h3>Dữ liệu cảm biến:</h3>
+                <p id="moisture">Độ ẩm đất: 0%</p>
+                <p id="temperature">Nhiệt độ: 0°C</p>
+            </div>
+
+            <!-- Cấu hình ngưỡng và tốc độ -->
+            <div class="card">
+                <h3>Cấu hình ngưỡng và tốc độ:</h3>
+
+                <!-- Cấu hình ngưỡng độ ẩm -->
+                <label for="moistureThreshold">Ngưỡng độ ẩm (%):</label>
+                <input type="number" id="moistureThreshold" min="0" max="100" />
+                <br />
+
+                <!-- Cấu hình ngưỡng nhiệt độ -->
+                <label for="temperatureThreshold">Ngưỡng nhiệt độ (°C):</label>
+                <input
+                    type="number"
+                    id="temperatureThreshold"
+                    min="0"
+                    max="100"
+                />
+                <br />
+
+                <!-- Cấu hình tốc độ máy bơm -->
+                <label for="speed">
+                    <span id="speedValue"> </span>
+                </label>
+                <input
+                    type="range"
+                    id="speed"
+                    min="1"
+                    max="100"
+                    step="1"
+                    onchange="updateSpeed()"
+                />
+                <br />
+                <button onclick="sendConfig()">Cập nhật ngưỡng</button>
+            </div>
+
+            <!-- Chế độ -->
+            <div class="card">
+                <h3>Chế độ:</h3>
+                <button id="modeButton">Chuyển sang chế độ tự động</button>
+                <h3>Điều khiển máy bơm:</h3>
+                <button id="pumpButton" onclick="togglePump()"></button>
+            </div>
+        </div>
+
+        <script src="app.js"></script>
+    </body>
+</html>
